@@ -1,0 +1,22 @@
+# FiveM/server artifacts
+.cache/
+node_modules/
+*.log
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Reserved names on Windows
+nul
+prn
+aux
+con
+
+# Local config (secrets)
+resources/[esx]/es_extended/local*.lua
+resources/[ox]/*/local*.lua
+server.cfg.local
+
+# Database
+db/

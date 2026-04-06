@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SLC Distributore Vintage</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="overlay" class="hidden">
+        <div class="noise"></div>
+        <div class="scanlines"></div>
+
+        <section id="buyer-ui" class="panel buyer-panel hidden">
+            <header class="panel-header">
+                <div>
+                    <p class="eyebrow">Vetrina automatica anni 70</p>
+                    <h1 id="machine-name">Distributore Vintage</h1>
+                </div>
+                <button class="close-x" data-close="true" aria-label="Chiudi">&times;</button>
+            </header>
+
+            <div class="panel-body scroll-body buyer-body">
+                <div class="machine-marquee">
+                    <strong>Distributore Automatico</strong>
+                    <span>Vetrina frontale con ripiani metallici e selezione snack</span>
+                </div>
+                <div class="screen-banner">
+                    <span>Scegli il prodotto dal ripiano e preleva dalla vetrina</span>
+                    <span class="live-pill">SYNC LIVE</span>
+                </div>
+                <div id="items-grid" class="product-grid buyer-grid"></div>
+            </div>
+
+            <footer class="panel-footer">
+                <button class="retro-btn alt hidden" id="return-vendor">Torna gestione</button>
+                <button class="retro-btn alt" data-close="true">Chiudi</button>
+            </footer>
+        </section>
+
+        <section id="vendor-ui" class="panel vendor-panel hidden">
+            <header class="panel-header">
+                <div>
+                    <p class="eyebrow">Editor distributore</p>
+                    <h1 id="vendor-machine-name">Gestione Distributore</h1>
+                </div>
+                <button class="close-x" data-close="true" aria-label="Chiudi">&times;</button>
+            </header>
+
+            <div id="vendor-auth-shell" class="vendor-auth-shell">
+                <div class="vendor-auth-card">
+                    <div class="vendor-auth-head">
+                        <p class="eyebrow">Accesso proprietario</p>
+                        <strong>Inserisci il PIN per sbloccare l'editor</strong>
+                    </div>
+
+                    <div class="safe-screen">
+                        <label for="pin-input">PIN proprietario</label>
+                        <input type="password" id="pin-input" maxlength="10" readonly inputmode="numeric" placeholder="----">
+                        <small>Usa il tastierino per sbloccare tutte le funzioni avanzate.</small>
+                    </div>
+
+                    <div class="pin-keypad">
+                        <button class="dial-btn" data-pin-digit="1">1</button>
+                        <button class="dial-btn" data-pin-digit="2">2</button>
+                        <button class="dial-btn" data-pin-digit="3">3</button>
+                        <button class="dial-btn" data-pin-digit="4">4</button>
+                        <button class="dial-btn" data-pin-digit="5">5</button>
+                        <button class="dial-btn" data-pin-digit="6">6</button>
+                        <button class="dial-btn" data-pin-digit="7">7</button>
+                        <button class="dial-btn" data-pin-digit="8">8</button>
+                        <button class="dial-btn" data-pin-digit="9">9</button>
+                        <button class="dial-btn alt" id="pin-clear">C</button>
+                        <button class="dial-btn" data-pin-digit="0">0</button>
+                        <button class="dial-btn alt" id="pin-backspace">&larr;</button>
+                    </div>
+
+                    <div class="pin-actions">
+                        <button class="retro-btn alt" id="pin-clear-bottom">Cancella</button>
+                        <button class="retro-btn" id="confirm-pin">Accedi</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="vendor-toolbar hidden" id="vendor-editor-toolbar">
+                <div class="money-box">
+                    <span>Saldo distributore</span>
+                    <strong id="vendor-balance">$0</strong>
+                    <small>Incasso disponibile al ritiro</small>
+                </div>
+
+                <div class="toolbar-actions">
+                    <button class="retro-btn alt" id="open-buyer-mode">Passa a cliente</button>
+                    <button class="retro-btn" id="withdraw-balance">Ritira saldo</button>
+                    <button class="retro-btn danger" id="close-machine">Chiudi distributore</button>
+                    <button class="retro-btn alt" data-close="true">Chiudi</button>
+                </div>
+            </div>
+
+            <div class="panel-body scroll-body vendor-body hidden" id="vendor-editor-body">
+                <div class="machine-marquee owner">
+                    <strong>Editor avanzato</strong>
+                    <span>Gestisci inventario, prezzi e stock con un pannello professionale.</span>
+                </div>
+                <div class="screen-banner owner-banner">
+                    <span>Controllo rapido dei dati, anteprime live e statistiche immediate.</span>
+                    <span class="live-pill amber">MODALITÀ EDITOR</span>
+                </div>
+                <div class="vendor-workspace">
+                    <section class="vendor-column">
+                        <div class="vendor-section-head">
+                            <div>
+                                <p class="eyebrow">Inventario vendor</p>
+                                <h2>Da aggiungere</h2>
+                            </div>
+                            <span class="code-pill">Seleziona e carica</span>
+                        </div>
+                        <div id="vendor-inventory-summary" class="vendor-summary-grid"></div>
+                        <div id="vendor-inventory-list" class="vendor-list"></div>
+                    </section>
+
+                    <section class="vendor-column">
+                        <div class="vendor-section-head">
+                            <div>
+                                <p class="eyebrow">Vetrina attiva</p>
+                                <h2>Slot attivi</h2>
+                            </div>
+                            <span class="code-pill">Gestisci stock e visibilità</span>
+                        </div>
+                        <div id="vendor-stock-summary" class="vendor-summary-grid"></div>
+                        <div id="vendor-stock-list" class="vendor-list"></div>
+                    </section>
+                </div>
+            </div>
+        </section>
+
+        <div id="toast" class="toast hidden"></div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,2 @@
+-- Legacy multichar compatibility has been intentionally disabled.
+-- Ronin runs independently and opens its own session flow directly.

@@ -1,0 +1,22 @@
+#status_list {
+  position: absolute;
+  left: 23px;
+  bottom: 18%;
+  width: 240px;
+  opacity: 0;
+  z-index: 9999;
+  pointer-events: none;
+}
+
+.status {
+  padding: 1px;
+  margin: 0.35em 0;
+}
+
+.status_inner {
+  padding: 1px;
+}
+
+.status_val {
+  height: 0.7em;
+}

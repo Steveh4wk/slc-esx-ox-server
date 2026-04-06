@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="it">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>UI</title>
+    <script type="module" crossorigin src="./assets/index.b8e72b46.js"></script>
+</head>
+
+<body style="display: none;">
+    <div id="root"></div>
+
+    <script>
+    window.addEventListener('message', function(event) {
+        try {
+            var data = typeof event.data === 'string' ? JSON.parse(event.data) : event.data;
+            
+            if (data.type === 'appearance_display') {
+                document.body.style.display = 'block';
+            } else if (data.type === 'appearance_hide') {
+                document.body.style.display = 'none';
+            }
+        } catch(e) {}
+    });
+    </script>
+</body>
+</html>

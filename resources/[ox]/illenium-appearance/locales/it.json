@@ -1,0 +1,102 @@
+{
+    "ui": {
+        "cancel": "Annulla",
+        "confirm": "Conferma",
+        "save": "Salva",
+        "delete": "Elimina",
+        "edit": "Modifica",
+        "close": "Chiudi",
+        "back": "Indietro",
+        "next": "Avanti",
+        "previous": "Precedente",
+        "yes": "Sì",
+        "no": "No",
+        "loading": "Caricamento...",
+        "error": "Errore",
+        "success": "Successo",
+        "warning": "Attenzione",
+        "info": "Informazione"
+    },
+    "components": {
+        "title": "Personalizzazione Personaggio",
+        "appearance": "Aspetto",
+        "clothing": "Vestiti",
+        "accessories": "Accessori",
+        "tattoos": "Tatuaggi",
+        "face": "Viso",
+        "hair": "Capelli",
+        "eyes": "Occhi",
+        "nose": "Naso",
+        "mouth": "Bocca",
+        "chin": "Mento",
+        "ears": "Orecchie",
+        "neck": "Collo",
+        "torso": "Torso",
+        "arms": "Braccia",
+        "hands": "Mani",
+        "legs": "Gambe",
+        "feet": "Piedi"
+    },
+    "clothing": {
+        "title": "Negozio di Vestiti",
+        "tops": "Magliette",
+        "pants": "Pantaloni",
+        "shoes": "Scarpe",
+        "accessories": "Accessori",
+        "bags": "Borse",
+        "undershirts": "Sotto-magliette",
+        "jackets": "Giacche",
+        "hats": "Cappelli",
+        "glasses": "Occhiali",
+        "earrings": "Orecchini",
+        "necklaces": "Collane",
+        "watches": "Orologi",
+        "bracelets": "Braccialetti"
+    },
+    "barber": {
+        "title": "Barbiere",
+        "hair": "Capelli",
+        "beard": "Barba",
+        "eyebrows": "Sopracciglia",
+        "makeup": "Trucco",
+        "lipstick": "Rossetto",
+        "blush": "Fard"
+    },
+    "tattoo": {
+        "title": "Tatuatore",
+        "head": "Testa",
+        "torso": "Torso",
+        "arms": "Braccia",
+        "legs": "Gambe",
+        "feet": "Piedi"
+    },
+    "surgeon": {
+        "title": "Chirurgo Plastico",
+        "face_features": "Caratteristiche del Viso",
+        "body_features": "Caratteristiche del Corpo"
+    },
+    "outfit": {
+        "title": "Outfit",
+        "save": "Salva Outfit",
+        "delete": "Elimina Outfit",
+        "name": "Nome Outfit",
+        "saved": "Outfit salvato con successo",
+        "deleted": "Outfit eliminato con successo"
+    },
+    "notifications": {
+        "no_money": "Non hai abbastanza soldi",
+        "saved": "Salvato con successo",
+        "deleted": "Eliminato con successo",
+        "error": "Si è verificato un errore",
+        "loading": "Caricamento in corso...",
+        "already_saved": "Questo outfit è già salvato",
+        "invalid_name": "Nome non valido"
+    },
+    "commands": {
+        "clothing": "Negozio di vestiti",
+        "barber": "Barbiere",
+        "tattoo": "Tatuatore",
+        "surgeon": "Chirurgo plastico",
+        "outfit": "Gestione outfit"
+    }
+}

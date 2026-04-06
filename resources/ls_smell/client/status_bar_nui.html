@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LS Smell Status Bar</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background: transparent;
+            overflow: hidden;
+        }
+        
+        #ls_smell_status_bar {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: linear-gradient(135deg, rgba(0,0,0,0.8) 0%, rgba(40,40,40,0.9) 100%);
+            border: 2px solid rgba(40,180,40,0.8);
+            border-radius: 15px;
+            padding: 15px 20px;
+            font-size: 14px;
+            font-weight: bold;
+            color: white;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.7);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+            z-index: 9999;
+            min-width: 250px;
+            backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+            transform: translateX(0);
+            opacity: 1;
+        }
+        
+        #ls_smell_status_bar.hidden {
+            transform: translateX(400px);
+            opacity: 0;
+        }
+        
+        .status-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 8px;
+        }
+        
+        .status-icon {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .smell-icon {
+            width: 20px;
+            height: 20px;
+            background: radial-gradient(circle, rgba(40,180,40,0.8) 0%, rgba(40,180,40,0.3) 70%);
+            border-radius: 50%;
+            border: 2px solid rgba(255,255,255,0.6);
+            box-shadow: 0 0 10px rgba(40,180,40,0.6);
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.1); opacity: 0.8; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+        
+        .status-percentage {
+            font-size: 16px;
+            font-weight: bold;
+            transition: color 0.3s ease;
+            text-shadow: 0 0 5px rgba(0,0,0,0.5);
+        }
+        
+        .progress-container {
+            width: 100%;
+            height: 8px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 4px;
+            overflow: hidden;
+            margin-top: 5px;
+        }
+        
+        .progress-bar {
+            height: 100%;
+            border-radius: 4px;
+            width: 0%;
+            transition: width 0.5s ease, background 0.3s ease;
+            box-shadow: 0 0 10px rgba(0,0,0,0.4);
+        }
+        
+        .progress-bar.clean { background: linear-gradient(90deg, #4CAF50 0%, #2E7D32 100%); }
+        .progress-bar.light { background: linear-gradient(90deg, #8BC34A 0%, #689F38 100%); }
+        .progress-bar.moderate { background: linear-gradient(90deg, #FFC107 0%, #F57C00 100%); }
+        .progress-bar.heavy { background: linear-gradient(90deg, #FF9800 0%, #E64A19 100%); }
+        .progress-bar.extreme { background: linear-gradient(90deg, #F44336 0%, #C62828 100%); }
+        
+        .status-footer {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 8px;
+            font-size: 11px;
+            opacity: 0.8;
+        }
+        
+        .status-text {
+            transition: color 0.3s ease;
+        }
+    </style>
+</head>
+<body>
+    <div id="ls_smell_status_bar">
+        <div class="status-header">
+            <div class="status-icon">
+                <div class="smell-icon"></div>
+                <span>💧</span>
+                <span>Puzza</span>
+            </div>
+            <div id="smell_percentage" class="status-percentage" style="color: #4CAF50;">0%</div>
+        </div>
+        <div class="progress-container">
+            <div id="smell_progress_bar" class="progress-bar clean"></div>
+        </div>
+        <div class="status-footer">
+            <span id="smell_status_text" class="status-text">Pulito</span>
+            <span id="smell_time_text">Aggiornamento: ora</span>
+        </div>
+    </div>
+
+    <script>
+        // Funzione per creare la barra
+        function createStatusBar(html) {
+            const container = document.createElement('div');
+            container.innerHTML = html;
+            document.body.appendChild(container);
+        }
+
+        // Funzione per aggiornare la barra
+        function updateStatusBar(data) {
+            const percentage = data.percentage || 0;
+            const color = data.color || '#4CAF50';
+            const statusText = data.statusText || 'Pulito';
+            const timeText = data.timeText || new Date().toLocaleTimeString();
+
+            // Aggiorna percentuale
+            const percentageEl = document.getElementById('smell_percentage');
+            if (percentageEl) {
+                percentageEl.textContent = percentage + '%';
+                percentageEl.style.color = color;
+            }
+
+            // Aggiorna progress bar
+            const progressBar = document.getElementById('smell_progress_bar');
+            if (progressBar) {
+                progressBar.style.width = percentage + '%';
+                
+                // Rimuove tutte le classi di colore
+                progressBar.classList.remove('clean', 'light', 'moderate', 'heavy', 'extreme');
+                
+                // Aggiunge la classe corretta
+                if (percentage <= 20) progressBar.classList.add('clean');
+                else if (percentage <= 40) progressBar.classList.add('light');
+                else if (percentage <= 60) progressBar.classList.add('moderate');
+                else if (percentage <= 80) progressBar.classList.add('heavy');
+                else progressBar.classList.add('extreme');
+            }
+
+            // Aggiorna testo stato
+            const statusEl = document.getElementById('smell_status_text');
+            if (statusEl) {
+                statusEl.textContent = statusText;
+                statusEl.style.color = color;
+            }
+
+            // Aggiorna ora
+            const timeEl = document.getElementById('smell_time_text');
+            if (timeEl) {
+                timeEl.textContent = 'Aggiornamento: ' + timeText;
+            }
+        }
+
+        // Funzione per mostrare/nascondere
+        function toggleStatusBar(show) {
+            const statusBar = document.getElementById('ls_smell_status_bar');
+            if (statusBar) {
+                if (show) {
+                    statusBar.classList.remove('hidden');
+                } else {
+                    statusBar.classList.add('hidden');
+                }
+            }
+        }
+
+        // Ascolta messaggi da Lua
+        window.addEventListener('message', function(event) {
+            const data = event.data;
+            
+            switch(data.action) {
+                case 'createStatusBar':
+                    createStatusBar(data.html);
+                    break;
+                    
+                case 'updateStatusBar':
+                    updateStatusBar(data);
+                    break;
+                    
+                case 'toggleStatusBar':
+                    toggleStatusBar(data.show);
+                    break;
+            }
+        });
+
+        // Notifica che la barra è pronta
+        window.postMessage({
+            action: 'statusBarReady'
+        }, '*');
+    </script>
+</body>
+</html>
